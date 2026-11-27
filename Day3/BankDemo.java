@@ -1,10 +1,3 @@
-class BankDemo {
-    public static void main(String[] args) {
-        BankAccount account = new BankAccount("Rohan", 1000);
-        account.deposite(500);
-        account.displayBalance();
-    }        
-}
 class BankAccount{
     String accountHolder;
     double balance;
@@ -23,4 +16,11 @@ class BankAccount{
     void displayBalance(){
         System.out.println(accountHolder + ":" + balance);
     }
+}
+class BankDemo {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("Rohan", 1000);
+        account.deposite(500);
+        account.displayBalance();
+    }        
 }
