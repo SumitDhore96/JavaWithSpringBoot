@@ -1,0 +1,40 @@
+#Collection Frameworks
+The Java Collections Framework (JCF) is a unified architecture of 
+-interfaces
+-classes
+-algorithms 
+Located primarily in the java.util package.
+
+It provides ready-made, dynamically resizable data structures to 
+-store
+-retrieve 
+-manipulate 
+Groups of objects efficiently without writing custom data structures from scratch.
+
+====================================================================================
+
+#Main Interfaces and Implementations
+
+Iterable
+     |
+Collection
+  ___|_____________
+ |                 |
+List              Set
+ |                 |
+ArrayList       Readset      
+
+1. List - ArrayList
+2. Set  - HashSet
+3. Map  - HashMap
+
+*Collections do not use premitive datatypes,instead they uses wrapper classes
+1 - boolean = boolean
+2 - byte    = Byte
+3 - char    = Character
+4 - short   = Short
+5 - int     = Integer
+6 - float   = Float
+7 - long    = Long
+8 - double  = Double
+

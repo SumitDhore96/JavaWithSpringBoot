@@ -9,7 +9,7 @@ public class MultiCatch {
         catch (ArrayIndexOutOfBoundsException e) {
             System.out.println("Invalid array position");
         }
-        catch (ExceptionEx e) {
+        catch (Exception e) {
             System.out.println("Some other problem occured");
         }
         finally {
