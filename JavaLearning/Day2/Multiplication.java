@@ -1,5 +1,3 @@
-package Day2;
-
 public class Multiplication {
     public static void main(String[] args) {
         int num=67;
