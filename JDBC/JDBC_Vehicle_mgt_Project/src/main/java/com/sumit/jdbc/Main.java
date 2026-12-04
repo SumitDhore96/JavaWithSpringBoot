@@ -1,4 +1,4 @@
-package com.techforge.jdbc;
+package com.sumit.jdbc;
 
 import java.sql.*;
 import java.math.BigDecimal;

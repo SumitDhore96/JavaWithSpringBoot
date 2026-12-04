@@ -1,3 +1,15 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.project.sourcePaths": [
+        "JavaLearning/Day7",
+        "JavaLearning/Day6/Exercises",
+        "JavaLearning/Day6",
+        "JavaLearning/Day3",
+        "JavaLearning/Day2",
+        "JavaLearning/Day1_Java_HW",
+        "JavaLearning/Day1",
+        "JavaLearning",
+        "JDBC/JDBC_Vehicle_mgt_Project/src/main/java/com/techforge/jdbc",
+        "JDBC/JDBC_Vehicle_mgt_Project/src/main/java/com/sumit/jdbc"
+    ]
 }
