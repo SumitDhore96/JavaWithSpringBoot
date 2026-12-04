@@ -5,31 +5,77 @@ import java.math.BigDecimal;
 
 /** DAO class: all SQL operations for the courses table. */
 public class CourseDAO {
-    public void displayAll() {
-        String sql = "SELECT course_id,course_name,fee FROM courses ORDER BY course_id";
-        try (Connection c = DBConnection.getConnection();
-                PreparedStatement ps = c.prepareStatement(sql);
-                ResultSet rs = ps.executeQuery()) {
-            System.out.printf("%-12s %-30s %-12s%n", "COURSE ID", "COURSE NAME", "FEE");
-            while (rs.next())
-                System.out.printf("%-12d %-30s %s%n", rs.getInt("course_id"), rs.getString("course_name"),
-                        rs.getBigDecimal("fee"));
-        } catch (SQLException e) {
-            StudentDAO.error(e);
-        }
-    }
+    // public void displayAll() {
+    //     String sql = "SELECT course_id,course_name,fee FROM courses ORDER BY course_id";
+    //     try (Connection c = DBConnection.getConnection();
+    //             PreparedStatement ps = c.prepareStatement(sql);
+    //             ResultSet rs = ps.executeQuery()) {
+    //         System.out.printf("%-12s %-30s %-12s%n", "COURSE ID", "COURSE NAME", "FEE");
+    //         while (rs.next())
+    //             System.out.printf("%-12d %-30s %s%n", rs.getInt("course_id"), rs.getString("course_name"),
+    //                     rs.getBigDecimal("fee"));
+    //     } catch (SQLException e) {
+    //         StudentDAO.error(e);
+    //     }
+    // }
 
-    public void add(int id, String name, double fee) {
-        String sql = "INSERT INTO courses(course_id,course_name,fee) VALUES(?,?,?)";
-        try (Connection c = DBConnection.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            ps.setString(2, name);
-            ps.setBigDecimal(3, BigDecimal.valueOf(fee));
-            System.out.println(ps.executeUpdate() + " course row(s) inserted.");
-        } catch (SQLException e) {
-            StudentDAO.error(e);
+    public void displayAll() {
+
+    String sql = "SELECT course_id, course_name, fee, description, class_name " +
+                 "FROM courses ORDER BY course_id";
+
+    try (Connection c = DBConnection.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            System.out.println("Course ID: " + rs.getInt("course_id"));
+            System.out.println("Course Name: " + rs.getString("course_name"));
+            System.out.println("Fee: " + rs.getBigDecimal("fee"));
+            System.out.println("Description: " + rs.getString("description"));
+            System.out.println("Class Name: " + rs.getString("class_name"));
+            System.out.println("--------------------------------");
         }
+
+    } catch (SQLException e) {
+        StudentDAO.error(e);
     }
+}
+
+    // public void add(int id, String name, double fee) {
+    //     String sql = "INSERT INTO courses(course_id,course_name,fee) VALUES(?,?,?)";
+    //     try (Connection c = DBConnection.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+    //         ps.setInt(1, id);
+    //         ps.setString(2, name);
+    //         ps.setBigDecimal(3, BigDecimal.valueOf(fee));
+    //         System.out.println(ps.executeUpdate() + " course row(s) inserted.");
+    //     } catch (SQLException e) {
+    //         StudentDAO.error(e);
+    //     }
+    // }
+
+    public void add(int id, String name, double fee,
+                String description, String className) {
+
+    String sql = "INSERT INTO courses " +
+                 "(course_id, course_name, fee, description, class_name) " +
+                 "VALUES (?, ?, ?, ?, ?)";
+
+    try (Connection c = DBConnection.getConnection();
+         PreparedStatement ps = c.prepareStatement(sql)) {
+
+        ps.setInt(1, id);
+        ps.setString(2, name);
+        ps.setBigDecimal(3, BigDecimal.valueOf(fee));
+        ps.setString(4, description);
+        ps.setString(5, className);
+
+        System.out.println(ps.executeUpdate() + " course row(s) inserted.");
+
+    } catch (SQLException e) {
+        StudentDAO.error(e);
+    }
+}
 
     public void updateFee(int id, double fee) {
         String sql = "UPDATE courses SET fee=? WHERE course_id=?";

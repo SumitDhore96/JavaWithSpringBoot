@@ -21,17 +21,29 @@ public class Main {
         while (run) {
             System.out.println("\n===== ACADEMY JDBC MENU =====");
             System.out.println("1. Display students\n2. Add student\n3. Update student's course\n4. Delete student");
-            System.out.println("5. Display courses\n6. Add course\n7. Update course fee\n8. Delete course\n0. Exit");
+            System.out.println(
+                    "5. Display courses\n6. Add course\n7. Update course fee\n8. Delete course\n9. Display students with fees above 5000\n0. Exit");
             int choice = readInt("Choice: ");
             switch (choice) {
                 case 1 -> students.displayAll();
+                // case 2 -> {
+                // int id = readInt("Student ID: ");
+                // String name = readText("Full name: ");
+                // String email = readText("Email: ");
+                // int age = readInt("Age: ");
+                // String course = readText("Course: ");
+                // students.add(id, name, email, age, course);
+                // }
+
                 case 2 -> {
                     int id = readInt("Student ID: ");
                     String name = readText("Full name: ");
                     String email = readText("Email: ");
                     int age = readInt("Age: ");
                     String course = readText("Course: ");
-                    students.add(id, name, email, age, course);
+                    String interestedSubject = readText("Interested subject: ");
+
+                    students.add(id, name, email, age, course, interestedSubject);
                 }
                 case 3 -> {
                     int id = readInt("Student ID: ");
@@ -40,11 +52,21 @@ public class Main {
                 }
                 case 4 -> students.delete(readInt("Student ID to delete: "));
                 case 5 -> courses.displayAll();
+                // case 6 -> {
+                // int id = readInt("Course ID: ");
+                // String name = readText("Course name: ");
+                // double fee = readDouble("Fee: ");
+                // courses.add(id, name, fee);
+                // }
+
                 case 6 -> {
                     int id = readInt("Course ID: ");
                     String name = readText("Course name: ");
                     double fee = readDouble("Fee: ");
-                    courses.add(id, name, fee);
+                    String description = readText("Course description: ");
+                    String className = readText("Class name: ");
+
+                    courses.add(id, name, fee, description, className);
                 }
                 case 7 -> {
                     int id = readInt("Course ID: ");
@@ -52,6 +74,7 @@ public class Main {
                     courses.updateFee(id, fee);
                 }
                 case 8 -> courses.delete(readInt("Course ID to delete: "));
+                case 9 -> students.displayStudentsWithFeesAbove5000();
                 case 0 -> {
                     run = false;
                     System.out.println("Goodbye!");
