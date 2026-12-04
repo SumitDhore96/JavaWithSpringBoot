@@ -1,54 +1,24 @@
 package com.techforge.jdbc;
 
 import java.sql.*;
+import java.math.BigDecimal;
+import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
 
 /** DAO class: all SQL operations for the students table. */
 public class StudentDAO {
-    // public void displayAll() {
-    // String sql = "SELECT student_id,full_name,email,age,course FROM students
-    // ORDER BY student_id";
-    // try (Connection c = DBConnection.getConnection();
-    // PreparedStatement ps = c.prepareStatement(sql);
-    // ResultSet rs = ps.executeQuery()) {
-    // System.out.printf("%-8s %-22s %-28s %-5s %-18s%n", "ID", "NAME", "EMAIL",
-    // "AGE", "COURSE");
-    // while (rs.next())
-    // System.out.printf("%-8d %-22s %-28s %-5d %-18s%n", rs.getInt("student_id"),
-    // rs.getString("full_name"),
-    // rs.getString("email"), rs.getInt("age"), rs.getString("course"));
-    // } catch (SQLException e) {
-    // error(e);
-    // }
-    // }
-
     public void displayAll() {
 
         String sql = "SELECT student_id, full_name, email, age, " +
                 "course, interested_subject FROM students " +
                 "ORDER BY student_id";
 
-        try (Connection c = DBConnection.getConnection();
-    String sql = "SELECT vehicle_id, brand, challan, challan_no, challan_category, amount, owner_name, owner_mobile " +
-                 "FROM vehicle ORDER BY vehicle_id";
+            try (Connection c = DBConnection.getConnection();
+                PreparedStatement ps = c.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
 
-    try (Connection c = DBConnection.getConnection();
-         PreparedStatement ps = c.prepareStatement(sql);
-         ResultSet rs = ps.executeQuery()) {
-
-        while (rs.next()) {
-            System.out.println("Vehicle ID: " + rs.getInt("vehicle_id"));
-            System.out.println("Brand Name: " + rs.getString("brand"));
-            System.out.println("Challan Number: " + rs.getBigDecimal("challan_no"));
-            System.out.println("Challan Category: " + rs.getString("challan_category"));
-            System.out.println("Amount: " + rs.getBigDecimal("amount"));
-            System.out.println("Owner Name: " + rs.getString("owner_name"));
-            System.out.println("Owner Mobile: " + rs.getBigDecimal("owner_mobile"));
-            System.out.println("--------------------------------");
-        }
-
-    } catch (SQLException e) {
-        System.out.println(e);
-    }) {
 
             while (rs.next()) {
                 System.out.println("Student ID: " + rs.getInt("student_id"));
@@ -66,24 +36,7 @@ public class StudentDAO {
         }
     }
 
-    // public void add(int id, String name, String email, int age, String course) {
-    // String sql = "INSERT INTO
-    // students(student_id,full_name,email,age,course,String interestedSubject)
-    // VALUES(?,?,?,?,?,?)";
-    // try (Connection c = DBConnection.getConnection();
-    // PreparedStatement ps = c.prepareStatement(sql)) {
-    // ps.setInt(1, id);
-    // ps.setString(2, name);
-    // ps.setString(3, email);
-    // ps.setInt(4, age);
-    // ps.setString(5, course);
-    // ps.setString(6, interestedSubject); // Set the interested_subject parameter
-    // System.out.println(ps.executeUpdate() + " student row(s) inserted.");
-    // } catch (SQLException e) {
-    // error(e);
-    // }
-    // }
-
+    
     public void add(int id, String name, String email, int age,
             String course, String interestedSubject) {
 
